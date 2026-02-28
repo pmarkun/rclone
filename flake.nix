@@ -25,8 +25,17 @@
 
         shellHook = ''
           export GOPATH="''${GOPATH:-$HOME/go}"
-          export PATH="$GOPATH/bin:$PATH"
+          # Project root first so the locally-built rclone is found immediately
+          export PATH="$PWD:$GOPATH/bin:$PATH"
+
+          # Build rclone if missing or sources are newer than the binary
+          if [ ! -f "$PWD/rclone" ] || [ "$PWD/rclone" -ot "$PWD/go.mod" ]; then
+            echo "Building rclone..."
+            go build -o "$PWD/rclone" . && echo "Built rclone ok"
+          fi
+
           echo "rclone dev shell — $(go version)"
+          echo "rclone binary: $(which rclone 2>/dev/null || echo 'not found')"
         '';
       };
     };

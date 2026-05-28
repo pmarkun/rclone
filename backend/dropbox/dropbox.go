@@ -908,7 +908,7 @@ func (f *Fs) NewObject(ctx context.Context, remote string) (fs.Object, error) {
 				remote:  leaf,
 				url:     "",
 				bytes:   int64(file.Size),
-				modTime: file.ServerModified,
+				modTime: file.ClientModified,
 			}, nil
 		}
 		return f.findSharedLinkObject(ctx, remote)
@@ -947,7 +947,7 @@ func (f *Fs) findSharedLinkObject(ctx context.Context, remote string) (fs.Object
 		remote:  remote,
 		url:     linkPath,
 		bytes:   int64(fileMeta.Size),
-		modTime: fileMeta.ServerModified,
+		modTime: fileMeta.ClientModified,
 	}, nil
 }
 
@@ -1134,7 +1134,7 @@ func (f *Fs) listSharedLink(ctx context.Context, dir string, callback func(fs.Di
 			remote:  leaf,
 			url:     "",
 			bytes:   int64(fileMeta.Size),
-			modTime: fileMeta.ServerModified,
+			modTime: fileMeta.ClientModified,
 		}
 		return callback(o)
 	}
@@ -1197,7 +1197,7 @@ func (f *Fs) listSharedLink(ctx context.Context, dir string, callback func(fs.Di
 					remote:  remote,
 					url:     linkPath,
 					bytes:   int64(info.Size),
-					modTime: info.ServerModified,
+					modTime: info.ClientModified,
 					hash:    info.ContentHash,
 				}
 				if err = callback(o); err != nil {
